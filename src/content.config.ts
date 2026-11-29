@@ -63,6 +63,7 @@ const tutorials = defineCollection({
     heroImage: z.string(),
     heroAlt: z.string(),
     publishDate: z.coerce.date(),
+    updatedDate: z.coerce.date().nullish().transform((v) => v ?? undefined),
     materials: optList(z.object({ item: z.string(), product: optStr, link: optStr })),
     steps: z
       .array(

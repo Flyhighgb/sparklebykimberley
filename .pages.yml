@@ -51,6 +51,7 @@ content:
       - { name: heroImage, label: Main photo, type: image, required: true }
       - { name: heroAlt, label: "Main photo description (for blind visitors and Google)", type: string, required: true }
       - { name: publishDate, label: Publish date, type: date, required: true }
+      - { name: updatedDate, label: Last updated (optional), type: date }
       - name: materials
         label: What you'll need
         type: object

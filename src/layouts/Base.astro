@@ -16,7 +16,41 @@ interface Props {
 }
 const { title, description, image = '/images/site/og-default.jpg', imageAlt = 'Colourful paper crafts on a sunny table', type = 'website', noindex = false, bodyClass } = Astro.props;
 const fullTitle = title === settings.siteName ? `${settings.siteName} | Paper craft tutorials & shop` : `${title} | ${settings.siteName}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Pages are built as .html files but served at clean URLs (/tutorials, not /tutorials.html),
+// so point the canonical and og:url at the clean address the sitemap lists.
+const cleanPath = Astro.url.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '') || '/';
+const canonical = new URL(cleanPath, Astro.site);
+const siteUrl = new URL('/', Astro.site).href;
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}#organization`,
+      name: settings.siteName,
+      url: siteUrl,
+      logo: new URL('/favicon.svg', Astro.site).href,
+      email: settings.contactEmail,
+      founder: { '@id': `${siteUrl}about#kimberley` },
+      ...(settings.etsyShop ? { sameAs: [`https://www.etsy.com/uk/shop/${settings.etsyShop}`] } : {}),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      name: settings.siteName,
+      url: siteUrl,
+      inLanguage: 'en-GB',
+      publisher: { '@id': `${siteUrl}#organization` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}about#kimberley`,
+      name: 'Kimberley',
+      url: new URL('/about', Astro.site).href,
+      worksFor: { '@id': `${siteUrl}#organization` },
+    },
+  ],
+};
 const ogImage = new URL(image, Astro.site);
 ---
 <!doctype html>
@@ -40,6 +74,7 @@ const ogImage = new URL(image, Astro.site);
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
     <slot name="head" />
   </head>
   <body class={bodyClass}>
