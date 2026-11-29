@@ -48,7 +48,7 @@ faqs:
     a: "Children aged about 8 and up can do most of it with scissors. A grown-up should do any craft knife cutting."
 safety:
   - Grown-ups should do any craft knife cutting.
-draft: true
+draft: false
 ---
 
 Pop-up cards look so impressive, but they're really just two cuts and a fold. This one is perfect for making a whole batch of Christmas cards in an evening.

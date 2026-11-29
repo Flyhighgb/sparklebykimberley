@@ -45,7 +45,7 @@ faqs:
     a: "Yes. Under-5s can choose where the cuts go while a grown-up does the cutting. From about 5, most children can cut their own with child-safe scissors."
 safety:
   - A grown-up should help with scissors, and do the cutting for under-5s.
-draft: true
+draft: false
 ---
 
 Paper snowflakes are my favourite Christmas make with children. They cost next to nothing, and the moment you unfold one is pure magic every single time.
