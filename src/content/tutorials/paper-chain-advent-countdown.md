@@ -45,7 +45,7 @@ faqs:
 safety:
   - A grown-up should cut the strips for under-4s.
   - Keep scissors out of reach of very young children when you're not crafting.
-draft: true
+draft: false
 ---
 
 A paper chain advent calendar is a lovely way to count down to Christmas, and children are always amazed at how quickly it gets shorter.

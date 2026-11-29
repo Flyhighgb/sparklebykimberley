@@ -46,7 +46,7 @@ faqs:
     a: "Card around 160 to 220gsm holds its shape well. Thin paper works for small stars but the folds are softer."
   - q: "Can I make a hanging 3D star decoration?"
     a: "Yes. Make two matching stars and glue them back to back, with a loop of thread sandwiched between them at the top."
-draft: true
+draft: false
 ---
 
 This little star is my go-to for making a plain Christmas card look special. Once you've scored one, you'll want to put them on everything.

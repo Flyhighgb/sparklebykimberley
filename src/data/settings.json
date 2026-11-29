@@ -10,11 +10,12 @@
   "contactEmail": "hello@sparklebykimberley.co.uk",
   "seasonal": {
     "title": "Christmas sparkle",
-    "text": "Handmade cards, garlands and gifts for the festive season. Here are our favourite makes to get you started.",
+    "text": "Paper snowflakes, pop-up cards, an advent countdown and more. Easy Christmas makes for kids and grown-ups, with paper you already have.",
     "tutorials": [
-      "quilled-flower-greetings-card",
-      "origami-crane-garland",
-      "pop-up-birthday-card"
+      "paper-snowflakes",
+      "christmas-tree-pop-up-card",
+      "paper-chain-advent-countdown",
+      "3d-paper-star"
     ]
   },
   "photos": {
