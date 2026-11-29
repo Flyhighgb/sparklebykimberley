@@ -1,42 +1,42 @@
 ---
-import Logo from './Logo.astro';
-import Wave from './Wave.astro';
 import { etsyShopUrl, sellsOnEtsy, settings } from '../lib/content';
 const year = new Date().getFullYear();
 ---
-<Wave from="var(--blush)" to="var(--charcoal)" />
 <footer class="site-footer">
   <div class="container cols">
-    <div>
-      <div class="logo-wrap"><Logo /></div>
-      <p>Free paper craft tutorials for grown-ups and little hands, plus a cheerful little shop. Made with love in the UK.</p>
-      <ul class="social" aria-label="Social media">
-        {settings.social.map((s) => <li><a href={s.url} rel="noopener me">{s.name}</a></li>)}
-      </ul>
+    <div class="intro">
+      <a href="/" class="flogo" aria-label="Sparkle by Kimberley, home"><span class="script">Sparkle</span> <span>by Kimberley</span></a>
+      <p>Papercraft tutorials for children and grown-ups, with free printable templates. Made in the UK.</p>
+      {settings.social.length > 0 && (
+        <ul class="social" aria-label="Social media">
+          {settings.social.map((s) => <li><a href={s.url} rel="noopener me">{s.name}</a></li>)}
+        </ul>
+      )}
     </div>
     <div>
-      <h2>Explore</h2>
+      <h2>Crafts</h2>
       <ul>
+        <li><a href="/crafts/kids">Crafts for kids</a></li>
+        <li><a href="/crafts/grown-ups">Crafts for grown-ups</a></li>
+        <li><a href="/crafts/christmas">Christmas crafts</a></li>
         <li><a href="/tutorials">All tutorials</a></li>
-        <li><a href="/tutorials?audience=adults">Crafts for grown-ups</a></li>
-        <li><a href="/kids-corner">Kids' Corner</a></li>
-        <li><a href="/shop">Shop</a></li>
-        <li><a href="/about">About Kimberley</a></li>
-        <li><a href="/contact">Contact &amp; FAQ</a></li>
+        <li><a href="/printables">Free printables</a></li>
       </ul>
     </div>
     <div>
-      <h2>Shopping</h2>
+      <h2>About</h2>
       <ul>
-        <li><a href="/delivery">Delivery information</a></li>
-        <li><a href="/returns">Returns &amp; refunds</a></li>
-        <li><a href="/terms">Terms &amp; conditions</a></li>
+        <li><a href="/about">Meet Kimberley</a></li>
+        <li><a href="/contact">Contact &amp; FAQ</a></li>
         {sellsOnEtsy ? <li><a href={etsyShopUrl} target="_blank" rel="noopener">Our Etsy shop</a></li> : <li><a href="/cart">Your basket</a></li>}
+        <li><a href="/delivery">Delivery</a></li>
+        <li><a href="/returns">Returns &amp; refunds</a></li>
       </ul>
     </div>
     <div>
       <h2>The small print</h2>
       <ul>
+        <li><a href="/terms">Terms &amp; conditions</a></li>
         <li><a href="/privacy">Privacy policy</a></li>
         <li><a href="/cookies">Cookie policy</a></li>
         <li><button type="button" class="linkish" data-open-cookie-settings>Cookie settings</button></li>
@@ -47,22 +47,25 @@ const year = new Date().getFullYear();
   </div>
   <div class="container legal">
     <p>© {year} Sparkle by Kimberley. All prices in £{settings.priceNote && ` ${settings.priceNote}`}.</p>
-    {sellsOnEtsy && <p class="small">The term "Etsy" is a trademark of Etsy, Inc. This website uses the Etsy API but is not endorsed or certified by Etsy, Inc.</p>}
+    {sellsOnEtsy && <p>The term "Etsy" is a trademark of Etsy, Inc. This website uses the Etsy API but is not endorsed or certified by Etsy, Inc.</p>}
   </div>
 </footer>
 <style>
-  .site-footer { background: var(--charcoal); color: #f4eeec; padding: 2.5rem 0 1.5rem; }
-  .cols { display: grid; gap: 2rem; grid-template-columns: 1.5fr repeat(3, 1fr); }
+  .site-footer { background: var(--ink); color: #e9e5df; padding: 3.5rem 0 1.8rem; font-size: .97rem; }
+  .cols { display: grid; gap: 2.5rem; grid-template-columns: 1.5fr repeat(3, 1fr); }
   @media (max-width: 860px) { .cols { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
-  h2 { font-size: 1.05rem; color: var(--yellow); }
+  @media (max-width: 520px) { .cols { grid-template-columns: 1fr; gap: 1.8rem; } }
+  .flogo { color: #fff; text-decoration: none; font-weight: 800; font-size: 1.05rem; }
+  .flogo .script { color: #f7a8c9; font-size: 1.8rem; }
+  .intro p { color: #cfcac3; max-width: 24em; margin-top: .8rem; }
+  h2 { font-family: var(--font-body); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); font-weight: 800; }
   ul { list-style: none; padding: 0; margin: 0; }
-  li { margin-bottom: .4rem; }
-  a, .linkish { color: #f4eeec; }
-  a:hover, .linkish:hover { color: var(--yellow); }
-  .linkish { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .logo-wrap { background: var(--white); display: inline-block; padding: .6rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1rem; }
-  .social { display: flex; flex-wrap: wrap; gap: .4rem .9rem; }
-  .legal .small { font-size: .85rem; opacity: .8; }
-  .legal { border-top: 1px solid #4a4646; margin-top: 2rem; padding-top: 1rem; font-size: .95rem; }
+  li { margin-bottom: .45rem; }
+  a, .linkish { color: #e9e5df; text-decoration: none; }
+  a:hover, .linkish:hover { color: var(--yellow); text-decoration: underline; }
+  .linkish { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+  .social { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+  .social a { text-decoration: underline; text-decoration-color: #6a6d77; }
+  .legal { border-top: 1px solid #3a3d47; margin-top: 2.5rem; padding-top: 1.2rem; font-size: .85rem; color: #a8a39c; }
+  .legal p { margin: 0 0 .3rem; }
 </style>

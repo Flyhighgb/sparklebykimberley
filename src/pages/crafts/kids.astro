@@ -1,0 +1,42 @@
+---
+import Hub from '../../components/Hub.astro';
+import { AGE_GROUPS } from '../../content.config';
+import { ageGroupInfo, ageGroupsOf, getTutorials } from '../../lib/content';
+
+const all = await getTutorials();
+const tutorials = all.filter((t) => t.data.audience !== 'adults');
+const ages = AGE_GROUPS.filter((g) => g !== 'teens-and-adults' && all.some((t) => ageGroupsOf(t).includes(g)));
+---
+<Hub
+  title="Paper crafts for kids"
+  seoTitle="Easy paper crafts for kids: step-by-step ideas by age"
+  description="Easy paper crafts for kids aged 2 to 11, sorted by age, with free printable templates and safety notes for grown-ups."
+  eyebrow="Crafts for kids"
+  intro="Easy, mess-friendly paper crafts for children, with the age, time and cost of each make up front. Every tutorial has safety notes for grown-ups, and most need only paper, scissors and glue."
+  crumbs={[]}
+  tutorials={tutorials}
+  related={[
+    ...ages.map((g) => ({ href: `/crafts/age/${g}`, label: ageGroupInfo[g].short })),
+    { href: '/crafts/rainy-day', label: 'Rainy day crafts' },
+    { href: '/crafts/christmas', label: 'Christmas crafts' },
+    { href: '/printables', label: 'Free printables' },
+  ]}
+  tone="teal"
+>
+  <section class="grown" aria-labelledby="grown-ups">
+    <h2 id="grown-ups">A note for parents, carers and teachers</h2>
+    <p>These crafts are written for you, the grown-ups, to use with children. Every one lists a suggested age, the things you'll need and any safety notes, so please read those first.</p>
+    <ul>
+      <li><strong>Supervise:</strong> small parts like googly eyes and pom-poms are a choking hazard for under-3s.</li>
+      <li><strong>Sharp things are for grown-ups:</strong> you do the craft knife and wire cutting.</li>
+      <li><strong>Mess is welcome:</strong> pop down some newspaper and use washable, non-toxic glue and pens.</li>
+      <li><strong>It doesn't need to be perfect:</strong> praise the effort, not the result. Wonky is wonderful!</li>
+    </ul>
+    <p>The free printables download straight away, with no email needed. Teachers, you're welcome to print them for your class.</p>
+  </section>
+</Hub>
+<style>
+  .grown { margin-top: 3rem; background: var(--white); border-radius: var(--radius); padding: clamp(1.4rem, 4vw, 2.2rem); box-shadow: var(--shadow); max-width: 820px; }
+  .grown h2 { font-size: 1.6rem; }
+  .grown li { margin-bottom: .4rem; }
+</style>

@@ -42,6 +42,8 @@ export const CATEGORIES = [
   'Sparkle Merch',
   'Gift Sets',
 ] as const;
+// Age bands used for the "crafts by age" hub pages.
+export const AGE_GROUPS = ['toddlers', 'ages-4-7', 'ages-8-11', 'teens-and-adults'] as const;
 export const FULFILMENT = ['etsy', 'cj', 'prodigi', 'digital', 'manual'] as const;
 
 // The CMS can save empty optional fields as null or "", so be forgiving with those.
@@ -53,7 +55,10 @@ const tutorials = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().max(170),
+    // A two or three sentence direct answer shown in the "In short" box at the top.
+    summary: optStr,
     audience: z.enum(AUDIENCES),
+    ageGroups: optList(z.enum(AGE_GROUPS)),
     difficulty: z.enum(DIFFICULTIES),
     timeMinutes: z.number().int().positive(),
     ageRange: z.string(),
@@ -78,6 +83,7 @@ const tutorials = defineCollection({
     video: optStr,
     printable: z.object({ file: optStr, label: optStr }).nullish(),
     tips: optList(z.string()),
+    faqs: optList(z.object({ q: z.string(), a: z.string() })),
     safety: optList(z.string()),
     shopProducts: optList(z.string()),
     seasonal: z.boolean().nullish().transform(Boolean),

@@ -1,0 +1,34 @@
+---
+import Hub from '../../components/Hub.astro';
+import { OCCASIONS } from '../../content.config';
+import { getTutorials, occasionBlurb, occasionLabel, slugify } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const tutorials = await getTutorials();
+  // Christmas always has a page in the menu; other occasions get one once they have a tutorial.
+  return OCCASIONS.filter((o) => o !== 'any time' && (o === 'christmas' || tutorials.some((t) => t.data.occasions.includes(o)))).map((o) => ({
+    params: { occasion: slugify(o) },
+    props: { occasion: o },
+  }));
+}
+const { occasion } = Astro.props as { occasion: (typeof OCCASIONS)[number] };
+const all = await getTutorials();
+const tutorials = all.filter((t) => t.data.occasions.includes(occasion));
+const label = occasionLabel[occasion];
+const title = occasion === 'rainy day' ? 'Rainy day crafts' : occasion === 'back to school' ? 'Back to school crafts' : `${label} crafts`;
+const blurb = occasionBlurb[occasion] ?? `Paper craft ideas for ${label.toLowerCase()}, for kids and grown-ups, with step-by-step pictures.`;
+const others = OCCASIONS.filter((o) => o !== 'any time' && o !== occasion && all.some((t) => t.data.occasions.includes(o)))
+  .slice(0, 8)
+  .map((o) => ({ href: `/crafts/${slugify(o)}`, label: o === 'rainy day' ? 'Rainy day' : o === 'back to school' ? 'Back to school' : occasionLabel[o] }));
+---
+<Hub
+  title={title}
+  seoTitle={`${title} for kids and adults: easy paper ideas`}
+  description={blurb.slice(0, 160)}
+  eyebrow="Crafts for the occasion"
+  intro={blurb}
+  crumbs={[{ href: '/tutorials', label: 'Tutorials' }]}
+  tutorials={tutorials}
+  related={[...others, { href: '/crafts/kids', label: "Kids' crafts" }, { href: '/crafts/grown-ups', label: 'Grown-up crafts' }]}
+  tone={occasion === 'christmas' ? 'pine' : 'pink'}
+/>

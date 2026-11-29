@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
+import Newsletter from '../components/Newsletter.astro';
 import { settings } from '../lib/content';
 
 interface Props {
@@ -12,9 +13,11 @@ interface Props {
   imageAlt?: string;
   type?: 'website' | 'article' | 'product';
   noindex?: boolean;
+  /** Show the Sparkle Club sign-up above the footer (on by default). */
+  newsletter?: boolean;
   bodyClass?: string;
 }
-const { title, description, image = '/images/site/og-default.jpg', imageAlt = 'Colourful paper crafts on a sunny table', type = 'website', noindex = false, bodyClass } = Astro.props;
+const { title, description, image = '/images/site/og-default.jpg', imageAlt = 'Colourful paper crafts on a sunny table', type = 'website', noindex = false, newsletter = true, bodyClass } = Astro.props;
 const fullTitle = title === settings.siteName ? `${settings.siteName} | Paper craft tutorials & shop` : `${title} | ${settings.siteName}`;
 // Pages are built as .html files but served at clean URLs (/tutorials, not /tutorials.html),
 // so point the canonical and og:url at the clean address the sitemap lists.
@@ -32,7 +35,7 @@ const siteSchema = {
       logo: new URL('/favicon.svg', Astro.site).href,
       email: settings.contactEmail,
       founder: { '@id': `${siteUrl}about#kimberley` },
-      ...(settings.etsyShop ? { sameAs: [`https://www.etsy.com/uk/shop/${settings.etsyShop}`] } : {}),
+      sameAs: [...settings.social.map((s) => s.url), ...(settings.etsyShop ? [`https://www.etsy.com/uk/shop/${settings.etsyShop}`] : [])],
     },
     {
       '@type': 'WebSite',
@@ -79,9 +82,10 @@ const ogImage = new URL(image, Astro.site);
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <Header club={newsletter ? '#club' : '/#club'} />
     <main id="main">
       <slot />
+      {newsletter && <Newsletter />}
     </main>
     <Footer />
     <CookieBanner />

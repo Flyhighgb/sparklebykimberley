@@ -1,0 +1,26 @@
+---
+import Hub from '../../../components/Hub.astro';
+import { AGE_GROUPS } from '../../../content.config';
+import { ageGroupInfo, ageGroupsOf, getTutorials, type AgeGroup } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const tutorials = await getTutorials();
+  return AGE_GROUPS.filter((g) => tutorials.some((t) => ageGroupsOf(t).includes(g))).map((g) => ({ params: { group: g } }));
+}
+const group = Astro.params.group as AgeGroup;
+const info = ageGroupInfo[group];
+const tutorials = (await getTutorials()).filter((t) => ageGroupsOf(t).includes(group));
+const others = AGE_GROUPS.filter((g) => g !== group).map((g) => ({ href: `/crafts/age/${g}`, label: ageGroupInfo[g].short }));
+const parent = group === 'teens-and-adults' ? { href: '/crafts/grown-ups', label: 'Grown-up crafts' } : { href: '/crafts/kids', label: "Kids' crafts" };
+---
+<Hub
+  title={info.label}
+  seoTitle={`${info.label}: easy paper craft ideas`}
+  description={`${info.blurb} Step-by-step tutorials with free printable templates.`.slice(0, 160)}
+  eyebrow="Crafts by age"
+  intro={info.blurb}
+  crumbs={[parent]}
+  tutorials={tutorials}
+  related={[...others, { href: '/crafts/christmas', label: 'Christmas crafts' }, { href: '/printables', label: 'Free printables' }]}
+  tone={info.colour as 'yellow'}
+/>

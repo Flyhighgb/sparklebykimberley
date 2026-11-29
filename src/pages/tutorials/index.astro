@@ -8,10 +8,18 @@ const tutorials = await getTutorials();
 const usedOccasions = [...new Set(tutorials.flatMap((t) => t.data.occasions))].sort();
 ---
 <Base title="Paper craft tutorials" description="Free step-by-step paper craft tutorials for grown-ups, kids and families. Filter by difficulty, time, season and technique: origami, quilling, pop-up cards and more.">
-  <section class="page-hero confetti">
+  <section class="page-hero">
     <div class="container">
       <h1>Paper craft tutorials</h1>
       <p>Pick a make, grab some paper and let's get crafty. Every tutorial is free, with clear steps and pictures.</p>
+      <ul class="chips browse" aria-label="Browse">
+        <li><a class="chip" href="/crafts/kids">Kids' crafts</a></li>
+        <li><a class="chip" href="/crafts/grown-ups">Grown-up crafts</a></li>
+        <li><a class="chip" href="/crafts/christmas">Christmas</a></li>
+        <li><a class="chip" href="/crafts/technique/origami">Origami</a></li>
+        <li><a class="chip" href="/crafts/technique/card-making">Card making</a></li>
+        <li><a class="chip" href="/printables">Free printables</a></li>
+      </ul>
     </div>
   </section>
 
@@ -23,11 +31,11 @@ const usedOccasions = [...new Set(tutorials.flatMap((t) => t.data.occasions))].s
       </div>
       <fieldset>
         <legend>Who's crafting?</legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="audience" value="" checked /> <span>Everyone</span></label>
-          <label class="chip"><input type="radio" name="audience" value="adults" /> <span>Adults</span></label>
-          <label class="chip"><input type="radio" name="audience" value="kids" /> <span>Kids</span></label>
-          <label class="chip"><input type="radio" name="audience" value="family" /> <span>Family</span></label>
+        <div class="fchips">
+          <label class="fchip"><input type="radio" name="audience" value="" checked /> <span>Everyone</span></label>
+          <label class="fchip"><input type="radio" name="audience" value="adults" /> <span>Adults</span></label>
+          <label class="fchip"><input type="radio" name="audience" value="kids" /> <span>Kids</span></label>
+          <label class="fchip"><input type="radio" name="audience" value="family" /> <span>Family</span></label>
         </div>
       </fieldset>
       <div class="selects">
@@ -130,12 +138,13 @@ const usedOccasions = [...new Set(tutorials.flatMap((t) => t.data.occasions))].s
   .selects { display: grid; gap: .8rem; }
   fieldset { border: 0; padding: 0; margin: 0; }
   legend { font-weight: 700; margin-bottom: .4rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .chip { margin: 0; font-weight: 700; }
-  .chip input { position: absolute; opacity: 0; }
-  .chip span { display: inline-block; padding: .45rem .9rem; border: 2px solid var(--charcoal); border-radius: 999px; cursor: pointer; min-height: 40px; }
-  .chip input:checked + span { background: var(--yellow); }
-  .chip input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .fchips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .fchip { margin: 0; font-weight: 700; }
+  .fchip input { position: absolute; opacity: 0; }
+  .chip span { display: inline-block; padding: .45rem .9rem; border-radius: 999px; cursor: pointer; min-height: 40px; box-shadow: inset 0 0 0 1.5px var(--line); background: var(--white); }
+  .fchip input:checked + span { background: var(--yellow); }
+  .fchip input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
   .count { font-weight: 800; }
+  .browse { margin-top: 1rem; }
   article[hidden] { display: none; }
 </style>

@@ -1,6 +1,8 @@
 ---
 title: Origami Crane Garland
 description: Fold a flock of paper cranes and string them into a calming, colourful garland. Lovely for weddings, nurseries or just because.
+summary: "Fold about 20 paper cranes from 15cm origami squares, then thread them onto strong thread with a bead between each one. It takes around 2 hours and costs about £6. The petal fold in step 3 is the only tricky part."
+ageGroups: [teens-and-adults]
 audience: adults
 difficulty: Tricky
 timeMinutes: 120
@@ -55,6 +57,15 @@ tips:
   - Your first crane will look a bit wonky. By crane number five you'll be flying.
   - Sharp creases are the secret. Run a fingernail or bone folder along every fold.
   - Fold all your cranes first, then string them while watching telly.
+faqs:
+  - q: "What size paper is best for an origami crane garland?"
+    a: "15cm squares are the easiest to fold and give cranes roughly 7cm across. Smaller 7.5cm squares look delicate but are fiddly if you're new to origami."
+  - q: "How many cranes do I need for a garland?"
+    a: "Around 20 cranes makes two or three strings for a window. Leave about 10cm between cranes, so a 1 metre string holds 8 to 10."
+  - q: "Can I use printer paper instead of origami paper?"
+    a: "Yes. Cut A4 printer paper into a square (21cm). It's thicker, so press each crease firmly, and the cranes will come out a little bigger."
+  - q: "Why won't my crane's petal fold lie flat?"
+    a: "Usually the creases from step 2 aren't sharp enough. Unfold, run a fingernail or bone folder along each crease, then try again."
 safety: []
 shopProducts: [origami-paper-rainbow-pack]
 ---

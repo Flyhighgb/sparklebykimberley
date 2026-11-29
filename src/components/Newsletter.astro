@@ -1,28 +1,32 @@
 ---
 import { API_URL } from '../lib/content';
 ---
-<section class="newsletter confetti" aria-labelledby="club-title">
-  <div class="box">
-    <span class="script eyebrow">Free printables</span>
-    <h2 id="club-title">Join the Sparkle Club for free printables</h2>
-    <p>One cheerful email a month with new tutorials, seasonal templates and the odd subscriber-only treat. No spam, ever, and you can leave any time.</p>
-    <form class="form" data-newsletter action={`${API_URL}/api/newsletter`} method="post">
-      <div class="row">
-        <div>
-          <label for="nl-name">First name</label>
-          <input id="nl-name" name="name" type="text" autocomplete="given-name" />
-        </div>
-        <div>
-          <label for="nl-email">Email address</label>
-          <input id="nl-email" name="email" type="email" required autocomplete="email" />
-        </div>
+<section class="newsletter" id="club" aria-labelledby="club-title">
+  <div class="container">
+    <div class="box">
+      <div>
+        <span class="eyebrow">The Sparkle Club</span>
+        <h2 id="club-title">Free printables and new makes in your inbox</h2>
+        <p>One cheerful email a month with new tutorials, seasonal templates and the odd subscriber-only treat. No spam, and you can leave any time.</p>
       </div>
-      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <label class="checkbox"><input type="checkbox" name="adult" required /> <span>I'm 18 or over and happy to get the Sparkle Club email. The club is for grown-ups only.</span></label>
-      <button class="btn btn--pink sparkle-hover" type="submit">Join the club</button>
-      <p class="msg" role="status" aria-live="polite"></p>
-      <p class="small">We'll only use your email for the newsletter. See our <a href="/privacy">privacy policy</a>.</p>
-    </form>
+      <form class="form" data-newsletter action={`${API_URL}/api/newsletter`} method="post">
+        <div class="row">
+          <div>
+            <label for="nl-name">First name</label>
+            <input id="nl-name" name="name" type="text" autocomplete="given-name" />
+          </div>
+          <div>
+            <label for="nl-email">Email address</label>
+            <input id="nl-email" name="email" type="email" required autocomplete="email" />
+          </div>
+        </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label class="checkbox"><input type="checkbox" name="adult" required /> <span>I'm 18 or over and happy to get the Sparkle Club email. The club is for grown-ups only.</span></label>
+        <button class="btn" type="submit">Join the club, it's free</button>
+        <p class="msg" role="status" aria-live="polite"></p>
+        <p class="fine">We'll only use your email for the newsletter. See our <a href="/privacy">privacy policy</a>.</p>
+      </form>
+    </div>
   </div>
 </section>
 <script>
@@ -47,12 +51,17 @@ import { API_URL } from '../lib/content';
   });
 </script>
 <style>
-  .newsletter { padding: clamp(2.5rem, 6vw, 4rem) 1rem; }
-  .box { max-width: 720px; margin: 0 auto; background: var(--white); border: 3px solid var(--charcoal); border-radius: var(--radius); padding: clamp(1.4rem, 4vw, 2.4rem); box-shadow: 8px 8px 0 var(--turquoise); }
-  .eyebrow { color: var(--pink-ink); font-size: 1.3rem; }
-  .form { display: grid; gap: .9rem; }
-  .row { display: grid; gap: .9rem; grid-template-columns: 1fr 1.4fr; }
+  .newsletter { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+  .box { background: var(--yellow); border-radius: 28px; padding: clamp(1.6rem, 4vw, 3rem); display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+  @media (max-width: 860px) { .box { grid-template-columns: 1fr; } }
+  .eyebrow { color: var(--berry); }
+  h2 { margin: 0 0 .6rem; }
+  .box p { margin: 0; }
+  .form { display: grid; gap: .8rem; background: var(--white); border-radius: var(--radius); padding: 1.3rem; }
+  .row { display: grid; gap: .8rem; grid-template-columns: 1fr 1.4fr; }
   @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .checkbox { font-size: .92rem; }
   .msg { font-weight: 800; margin: 0; min-height: 1.4em; }
-  .small { font-size: .95rem; color: var(--muted); margin: 0; }
+  .msg:empty { display: none; }
+  .fine { font-size: .85rem; color: var(--muted); }
 </style>

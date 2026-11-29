@@ -3,7 +3,7 @@ import Base from './Base.astro';
 const { frontmatter } = Astro.props;
 ---
 <Base title={frontmatter.title} description={frontmatter.description}>
-  <section class="page-hero confetti">
+  <section class="page-hero">
     <div class="container">
       <h1>{frontmatter.title}</h1>
       {frontmatter.updated && <p>Last updated: {frontmatter.updated}</p>}

@@ -4,7 +4,21 @@ import Base from '../../layouts/Base.astro';
 import TutorialCard from '../../components/TutorialCard.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import VideoEmbed from '../../components/VideoEmbed.astro';
-import { getTutorials, getProducts, affiliateLink, audienceLabel, timeLabel, isoDuration, sellsOnEtsy, settings } from '../../lib/content';
+import {
+  getTutorials,
+  getProducts,
+  affiliateLink,
+  audienceLabel,
+  timeLabel,
+  isoDuration,
+  sellsOnEtsy,
+  settings,
+  capitalise,
+  slugify,
+  ageGroupsOf,
+  ageGroupInfo,
+  occasionLabel,
+} from '../../lib/content';
 
 export async function getStaticPaths() {
   const tutorials = await getTutorials();
@@ -32,12 +46,21 @@ const url = `${site}/tutorials/${tutorial.id}`;
 const pinUrl = `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(site + d.heroImage)}&description=${encodeURIComponent(`${d.title}: ${d.description}`)}`;
 const isKids = d.audience !== 'adults';
 const fmtDate = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const mainTechnique = d.techniques[0];
+const groups = ageGroupsOf(tutorial);
+const crumbParent =
+  d.audience === 'adults' ? { href: '/crafts/grown-ups', label: 'Grown-up crafts' } : { href: '/crafts/kids', label: "Kids' crafts" };
+const tags = [
+  ...groups.map((g) => ({ href: `/crafts/age/${g}`, label: ageGroupInfo[g].short })),
+  ...d.techniques.map((x) => ({ href: `/crafts/technique/${slugify(x)}`, label: capitalise(x) })),
+  ...d.occasions.filter((o) => o !== 'any time').map((o) => ({ href: `/crafts/${slugify(o)}`, label: occasionLabel[o] })),
+];
 
 const howTo = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: d.title,
-  description: d.description,
+  description: d.summary || d.description,
   image: site + d.heroImage,
   inLanguage: 'en-GB',
   author: { '@type': 'Person', '@id': `${site}/about#kimberley`, name: 'Kimberley', url: `${site}/about` },
@@ -55,13 +78,21 @@ const howTo = {
     url: `${url}#step-${i + 1}`,
     ...(s.image ? { image: site + s.image } : {}),
   })),
+  ...(d.video ? { video: { '@type': 'VideoObject', name: `${d.title} video`, embedUrl: `https://www.youtube-nocookie.com/embed/${d.video}`, thumbnailUrl: `https://i.ytimg.com/vi/${d.video}/hqdefault.jpg`, uploadDate: d.publishDate.toISOString().slice(0, 10), description: d.description } } : {}),
 };
+const faqSchema = d.faqs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: d.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    }
+  : null;
 const breadcrumbs = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: site },
-    { '@type': 'ListItem', position: 2, name: 'Tutorials', item: `${site}/tutorials` },
+    { '@type': 'ListItem', position: 2, name: crumbParent.label, item: site + crumbParent.href },
     { '@type': 'ListItem', position: 3, name: d.title, item: url },
   ],
 };
@@ -69,6 +100,7 @@ const breadcrumbs = {
 <Base title={d.title} description={d.description} image={d.heroImage} imageAlt={d.heroAlt} type="article">
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(howTo)} />
+    {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
     <meta property="article:published_time" content={d.publishDate.toISOString()} />
     {d.updatedDate && <meta property="article:modified_time" content={d.updatedDate.toISOString()} />}
@@ -76,59 +108,58 @@ const breadcrumbs = {
   </Fragment>
 
   <article class="tutorial">
-    <header class="container head">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tutorials">Tutorials</a></nav>
-      <span class:list={['pill', `pill--${d.audience}`]}>{audienceLabel[d.audience]}</span>
-      <h1>{d.title}</h1>
-      <p class="lead">{d.description}</p>
-      <p class="byline">
-        By <a href="/about" rel="author">Kimberley</a> ·{' '}
-        {d.updatedDate
-          ? <>Updated <time datetime={d.updatedDate.toISOString().slice(0, 10)}>{fmtDate(d.updatedDate)}</time></>
-          : <>Published <time datetime={d.publishDate.toISOString().slice(0, 10)}>{fmtDate(d.publishDate)}</time></>}
-      </p>
-    </header>
-
     <div class="container top">
-      <figure class="hero">
-        <img src={d.heroImage} alt={d.heroAlt} width="1200" height="900" fetchpriority="high" data-pin-description={d.description} />
-        <a class="pin btn btn--pink btn--small sparkle-hover" href={pinUrl} target="_blank" rel="noopener">Save to Pinterest</a>
-      </figure>
-      <aside class="facts" aria-label="Quick facts">
-        <h2 class="script">Quick facts</h2>
-        <dl>
-          <div><dt>Age range</dt><dd>{d.ageRange}</dd></div>
-          <div><dt>Difficulty</dt><dd>{d.difficulty}</dd></div>
+      <header class="head">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={crumbParent.href}>{crumbParent.label}</a>{mainTechnique && <> / <a href={`/crafts/technique/${slugify(mainTechnique)}`}>{capitalise(mainTechnique)}</a></>}</nav>
+        <div class="card__pills">
+          <span class:list={['pill', `pill--${d.audience}`]}>{audienceLabel[d.audience]}</span>
+          {d.techniques.slice(0, 2).map((x) => <span class="pill">{capitalise(x)}</span>)}
+        </div>
+        <h1>{d.title}</h1>
+        <p class="byline">
+          <img src={settings.photos.kimberley} alt="" width="44" height="44" />
+          <span>
+            By <a href="/about" rel="author">Kimberley</a> · {d.steps.length} steps<br />
+            {d.updatedDate
+              ? <>Updated <time datetime={d.updatedDate.toISOString().slice(0, 10)}>{fmtDate(d.updatedDate)}</time></>
+              : <>Published <time datetime={d.publishDate.toISOString().slice(0, 10)}>{fmtDate(d.publishDate)}</time></>}
+          </span>
+        </p>
+        <img class="hero-mobile" src={d.heroImage} alt={d.heroAlt} width="1200" height="900" fetchpriority="high" />
+        <div class="answer">
+          <strong>In short</strong>
+          <p>{d.summary || d.description}</p>
+        </div>
+        <dl class="facts" aria-label="Quick facts">
           <div><dt>Time</dt><dd>{timeLabel(d.timeMinutes)}</dd></div>
+          <div><dt>Level</dt><dd>{d.difficulty}</dd></div>
           <div><dt>Cost</dt><dd>{d.cost}</dd></div>
-          <div><dt>Techniques</dt><dd>{d.techniques.join(', ')}</dd></div>
+          <div><dt>Ages</dt><dd>{d.ageRange}</dd></div>
         </dl>
-        <a class="btn btn--small" href="#steps">Jump to the steps</a>
-      </aside>
+        <div class="actions no-print">
+          <a class="btn" href="#steps">Jump to the steps <span aria-hidden="true">↓</span></a>
+          <button class="btn btn--outline" type="button" data-print>Print this tutorial</button>
+        </div>
+      </header>
+      <figure class="hero photo">
+        <img src={d.heroImage} alt={d.heroAlt} width="1200" height="900" data-pin-description={d.description} />
+        <a class="pin no-print" href={pinUrl} target="_blank" rel="noopener">Save to Pinterest</a>
+      </figure>
     </div>
 
     <div class="container body">
-      <div class="main">
-        <div class="prose intro"><Content /></div>
-
-        {isKids && d.safety.length > 0 && (
-          <section class="notice notice--safety" aria-labelledby="safety">
-            <h2 id="safety">Safety notes for grown-ups</h2>
-            <ul>{d.safety.map((s) => <li>{s}</li>)}</ul>
-          </section>
-        )}
-
-        <section aria-labelledby="needs">
+      <aside class="side">
+        <section class="box" aria-labelledby="needs">
           <h2 id="needs">What you'll need</h2>
           <ul class="materials">
             {d.materials.map((m) => {
               const p = m.product ? productMap.get(m.product) : undefined;
               return (
                 <li>
-                  <span class="tick" aria-hidden="true">✦</span> {m.item}
-                  {p ? <> · <a href={`/shop/${p.id}`}>get it in the shop</a></> : m.link && (() => {
+                  <span>{m.item}</span>
+                  {p ? <a href={`/shop/${p.id}`}>In the shop</a> : m.link && (() => {
                     const l = affiliateLink(m.link);
-                    return <> · <a href={l.href} target="_blank" rel="sponsored noopener">{l.amazon ? 'find it on Amazon' : 'buy it here'}</a> <small>(ad)</small></>;
+                    return <a href={l.href} target="_blank" rel="sponsored noopener">{l.amazon ? 'Amazon' : 'Buy'} <small>(ad)</small></a>;
                   })()}
                 </li>
               );
@@ -140,20 +171,37 @@ const breadcrumbs = {
         </section>
 
         {d.printable?.file && (
-          <section class="printable">
-            <div>
-              <h2>Free printable template</h2>
-              <p>Print it on A4 paper or card. It's free for personal and classroom use.</p>
-            </div>
-            <a class="btn sparkle-hover" href={d.printable.file} download>Download: {d.printable.label || 'free template (PDF)'}</a>
+          <section class="box box--pine no-print">
+            <h2>Free printable template</h2>
+            <p>Print it on A4 paper or card. It's free for personal and classroom use.</p>
+            <a class="btn btn--yellow" href={d.printable.file} download>{d.printable.label || 'Download the PDF'}</a>
+          </section>
+        )}
+
+        {shop.length > 0 && (
+          <section class="box no-print" aria-labelledby="shop-this">
+            <h2 id="shop-this">Shop this project</h2>
+            <div class="shop-list">{shop.map((p) => <ProductCard product={p} />)}</div>
+            <p class="small">{sellsOnEtsy ? 'Available from our Etsy shop.' : `Free UK delivery over £${settings.freeDeliveryThreshold}.`}</p>
+          </section>
+        )}
+      </aside>
+
+      <div class="main">
+        <div class="prose intro"><Content /></div>
+
+        {d.safety.length > 0 && (
+          <section class="notice notice--safety" aria-labelledby="safety">
+            <h2 id="safety">{isKids ? 'Safety notes for grown-ups' : 'Safety notes'}</h2>
+            <ul>{d.safety.map((s) => <li>{s}</li>)}</ul>
           </section>
         )}
 
         <section id="steps" aria-labelledby="steps-title">
-          <h2 id="steps-title">Let's make it!</h2>
+          <h2 id="steps-title">Let's make it</h2>
           <ol class="steps">
             {d.steps.map((s, i) => (
-              <li id={`step-${i + 1}`}>
+              <li id={`step-${i + 1}`} data-step={i + 1}>
                 {s.image && <img src={s.image} alt={s.alt || s.title} width="800" height="600" loading="lazy" decoding="async" />}
                 <div>
                   <span class="num" aria-hidden="true">{i + 1}</span>
@@ -174,72 +222,147 @@ const breadcrumbs = {
 
         {d.tips.length > 0 && (
           <section class="tips" aria-labelledby="tips">
-            <h2 id="tips"><span class="script">Kimberley's</span> top tips</h2>
+            <h2 id="tips">Kimberley's top tips</h2>
             <ul>{d.tips.map((t) => <li>{t}</li>)}</ul>
           </section>
         )}
 
-        {!isKids && d.safety.length > 0 && (
-          <section class="notice notice--safety"><h2>Safety notes</h2><ul>{d.safety.map((s) => <li>{s}</li>)}</ul></section>
+        {d.faqs.length > 0 && (
+          <section class="faq" aria-labelledby="faq">
+            <h2 id="faq">Questions people ask</h2>
+            {d.faqs.map((f, i) => (
+              <details open={i === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </section>
         )}
 
-        <p class="share">Made this? Share it with <strong>#SparkleByKimberley</strong> or <a href={pinUrl} target="_blank" rel="noopener">pin it for later</a>.</p>
-      </div>
+        <p class="share no-print">Made this? Share it on Instagram with <strong>#SparkleByKimberley</strong> or <a href={pinUrl} target="_blank" rel="noopener">pin it for later</a>.</p>
 
-      {shop.length > 0 && (
-        <aside class="shop-box" aria-labelledby="shop-this">
-          <h2 id="shop-this">Shop this project</h2>
-          <div class="shop-list">{shop.map((p) => <ProductCard product={p} />)}</div>
-          <p class="small">{sellsOnEtsy ? 'Available from our Etsy shop.' : `Free UK delivery over £${settings.freeDeliveryThreshold}.`}</p>
-        </aside>
-      )}
+        {tags.length > 0 && (
+          <nav class="tags no-print" aria-label="More like this">
+            <ul class="chips">{tags.map((t) => <li><a class="chip" href={t.href}>{t.label}</a></li>)}</ul>
+          </nav>
+        )}
+      </div>
     </div>
 
-    <section class="section section--white related" aria-labelledby="related">
+    <section class="section section--paper related no-print" aria-labelledby="related">
       <div class="container">
         <h2 id="related">You might also love</h2>
         <div class="grid">{related.map((t) => <TutorialCard tutorial={t} />)}</div>
       </div>
     </section>
   </article>
+
+  <div class="stepbar no-print" data-stepbar hidden>
+    <span data-stepbar-label>Step 1 of {d.steps.length}</span>
+    <a class="btn btn--yellow btn--small" href="#step-1" data-stepbar-next>Next step <span aria-hidden="true">↓</span></a>
+  </div>
 </Base>
 
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+
+  // Phone helper: a sticky bar showing the current step with a "Next step" button.
+  const bar = document.querySelector<HTMLElement>('[data-stepbar]');
+  const steps = [...document.querySelectorAll<HTMLElement>('[data-step]')];
+  const label = document.querySelector('[data-stepbar-label]');
+  const next = document.querySelector<HTMLAnchorElement>('[data-stepbar-next]');
+  const stepsSection = document.getElementById('steps');
+  if (bar && steps.length && label && next && stepsSection) {
+    let current = 1;
+    const render = () => {
+      label.textContent = `Step ${current} of ${steps.length}`;
+      const last = current >= steps.length;
+      next.href = last ? (document.getElementById('tips') ? '#tips' : '#related') : `#step-${current + 1}`;
+      next.firstChild!.textContent = last ? 'Finished! ' : 'Next step ';
+    };
+    const stepObs = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) current = Number((e.target as HTMLElement).dataset.step);
+        render();
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    );
+    steps.forEach((s) => stepObs.observe(s));
+    new IntersectionObserver(([e]) => { bar.hidden = !e.isIntersecting; }, { rootMargin: '0px 0px -30% 0px' }).observe(stepsSection);
+    render();
+  }
+</script>
+
 <style>
-  .head { padding-top: 1.5rem; }
-  .crumbs { font-size: .95rem; margin-bottom: .6rem; }
-  .lead { font-size: 1.2rem; max-width: 60ch; }
-  .byline { font-size: .95rem; color: var(--muted); margin-top: .4rem; }
-  .top { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1.5rem; align-items: start; }
-  @media (max-width: 860px) { .top { grid-template-columns: 1fr; } }
-  .hero { margin: 0; position: relative; }
-  .hero img { border-radius: var(--radius); border: 3px solid var(--charcoal); width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-  .pin { position: absolute; top: 1rem; right: 1rem; }
-  .facts { background: var(--yellow); border: 3px solid var(--charcoal); border-radius: var(--radius); padding: 1.3rem 1.4rem; box-shadow: 6px 6px 0 var(--charcoal); }
-  .facts h2 { font-weight: 400; font-size: 1.6rem; }
-  dl { margin: 0 0 1rem; display: grid; gap: .5rem; }
-  dl div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 2px dotted rgba(43,43,43,.35); padding-bottom: .35rem; }
-  dt { font-weight: 800; }
-  dd { margin: 0; text-align: right; }
-  .body { display: grid; grid-template-columns: 1fr 300px; gap: 2.5rem; padding: 2.5rem 0 3rem; align-items: start; }
-  @media (max-width: 960px) { .body { grid-template-columns: 1fr; } }
-  .main > section { margin-bottom: 2.2rem; }
-  .materials { list-style: none; padding: 0; columns: 2 260px; }
-  .materials li { break-inside: avoid; margin-bottom: .5rem; }
-  .tick { color: var(--pink-ink); }
-  .printable { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; background: #e3eefc; border-radius: var(--radius); padding: 1.3rem 1.5rem; border: 3px dashed var(--blue); }
-  .printable h2 { font-size: 1.3rem; }
-  .printable p { margin: 0; }
-  .steps { list-style: none; padding: 0; display: grid; gap: 1.6rem; counter-reset: s; }
-  .steps li { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; background: var(--white); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); align-items: center; }
-  @media (max-width: 640px) { .steps li { grid-template-columns: 1fr; } }
-  .steps img { border-radius: var(--radius-sm); aspect-ratio: 4/3; object-fit: cover; width: 100%; }
-  .num { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--turquoise); border: 2px solid var(--charcoal); font-weight: 800; font-size: 1.2rem; margin-bottom: .4rem; }
-  .tips { background: var(--white); border-radius: var(--radius); padding: 1.3rem 1.5rem; border-left: 8px solid var(--pink); }
-  .tips .script { color: var(--pink-ink); font-weight: 400; }
-  .shop-box { position: sticky; top: 90px; background: var(--white); border-radius: var(--radius); padding: 1.2rem; box-shadow: var(--shadow); border: 3px solid var(--turquoise); }
-  @media (max-width: 960px) { .shop-box { position: static; } }
-  .shop-box h2 { font-size: 1.3rem; }
+  .top { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 3.5rem); padding: clamp(1.5rem, 3vw, 2.2rem) 0 clamp(2.5rem, 5vw, 3.5rem); align-items: start; }
+  h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); margin: .8rem 0 1rem; }
+  .byline { display: flex; align-items: center; gap: .8rem; font-size: .92rem; color: var(--muted); margin-bottom: 1.3rem; line-height: 1.45; }
+  .byline img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--white), 0 0 0 3.5px var(--yellow); }
+  .byline a { color: var(--ink); font-weight: 800; }
+  .hero-mobile { display: none; }
+  .answer { background: var(--white); border-left: 5px solid var(--yellow); border-radius: 0 14px 14px 0; padding: 1rem 1.3rem; box-shadow: var(--shadow); }
+  .answer strong { display: block; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--pink-ink); margin-bottom: .2rem; }
+  .answer p { margin: 0; font-size: 1.08rem; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin: 1.2rem 0; }
+  .facts div { background: var(--white); border-radius: 14px; padding: .7rem .9rem; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .facts dt { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 800; line-height: 1.3; }
+  .actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .hero { margin: 1.5rem 0 0; transform: rotate(1.2deg); }
+  .hero img { aspect-ratio: 4 / 4.4; object-fit: cover; }
+  .pin { position: absolute; top: 1.4rem; right: 1.4rem; background: #e60023; color: #fff; font-weight: 800; font-size: .85rem; padding: .45rem .9rem; border-radius: 999px; text-decoration: none; }
+  .pin:hover { color: #fff; background: #ad081b; }
+
+  .body { display: grid; grid-template-columns: 320px 1fr; gap: clamp(2rem, 5vw, 3.5rem); padding: clamp(2.5rem, 5vw, 3.5rem) 0 4rem; border-top: 1px solid var(--line); align-items: start; }
+  .side { position: sticky; top: 96px; display: grid; gap: 1.2rem; }
+  .box { background: var(--white); border-radius: var(--radius); padding: 1.3rem; box-shadow: var(--shadow); }
+  .box h2 { font-size: 1.35rem; margin-bottom: .7rem; }
+  .box--pine { background: var(--pine); color: var(--white); }
+  .box--pine p { color: #d6e5e0; font-size: .95rem; }
+  .materials { list-style: none; padding: 0; margin: 0 0 .6rem; }
+  .materials li { display: flex; gap: .7rem; align-items: flex-start; padding: .55rem 0; border-bottom: 1px dashed var(--line); font-size: .95rem; line-height: 1.4; }
+  .materials li::before { content: ''; flex: none; width: 17px; height: 17px; border-radius: 5px; box-shadow: inset 0 0 0 2px var(--turquoise); margin-top: 2px; }
+  .materials li a { margin-left: auto; white-space: nowrap; font-weight: 800; font-size: .82rem; }
+  .materials small { font-weight: 400; }
   .shop-list { display: grid; gap: 1rem; }
-  .small { font-size: .95rem; color: var(--muted); margin: .8rem 0 0; }
-  .share { font-size: 1.05rem; }
+
+  .main > * + * { margin-top: 2.5rem; }
+  .main h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
+  .intro { font-size: 1.1rem; }
+  .steps { list-style: none; padding: 0; margin: 0; }
+  .steps li { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 1.6rem; align-items: start; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+  .steps li:not(:has(img)) { grid-template-columns: 1fr; }
+  .steps img { border-radius: 14px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; background: var(--paper-2); }
+  .num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--yellow); font-weight: 800; margin-bottom: .5rem; }
+  .steps h3 { font-size: 1.4rem; margin-bottom: .3rem; }
+  .steps p { margin: 0; }
+  .tips { background: var(--tint-pink); border-radius: var(--radius); padding: 1.4rem 1.6rem; }
+  .tips h2 { font-size: 1.5rem; color: var(--berry); }
+  .tips ul { margin: 0; padding-left: 1.2rem; }
+  .tips li { margin-bottom: .4rem; }
+  .faq h2 { margin-bottom: 1rem; }
+  .share { color: var(--muted); }
+  .stepbar { position: fixed; left: .75rem; right: .75rem; bottom: .75rem; z-index: 40; display: none; align-items: center; justify-content: space-between; gap: 1rem; background: var(--ink); color: var(--white); border-radius: 999px; padding: .45rem .45rem .45rem 1.2rem; font-weight: 800; font-size: .92rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+
+  @media (max-width: 900px) {
+    .top { grid-template-columns: 1fr; }
+    .top > .hero { display: none; }
+    .hero-mobile { display: block; border-radius: 14px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; margin-bottom: 1.2rem; }
+    .body { grid-template-columns: 1fr; }
+    .side { position: static; order: 0; }
+    .main { order: 1; }
+    .stepbar:not([hidden]) { display: flex; }
+  }
+  @media (max-width: 600px) {
+    .facts { grid-template-columns: 1fr 1fr; }
+    .steps li { grid-template-columns: 1fr; gap: .9rem; }
+  }
+  @media print {
+    .top { grid-template-columns: 1fr; }
+    .hero { display: none; }
+    .hero-mobile { display: block; max-width: 50%; }
+    .body { grid-template-columns: 1fr; }
+    .side { position: static; }
+    .steps li { break-inside: avoid; grid-template-columns: 200px 1fr; }
+  }
 </style>

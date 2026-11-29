@@ -26,7 +26,7 @@ const faqSchema = {
 ---
 <Base title="Contact & FAQ" description="Get in touch with Kimberley, and find answers about delivery, returns, downloads and kids' craft safety.">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqSchema)} />
-  <section class="page-hero confetti">
+  <section class="page-hero">
     <div class="container">
       <h1>Say hello!</h1>
       <p>Questions, ideas or photos of your makes? I'd love to hear from you. I usually reply within two working days.</p>
@@ -80,7 +80,7 @@ const faqSchema = {
 <style>
   .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; padding-bottom: 4rem; align-items: start; }
   @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
-  .form { background: var(--white); border-radius: var(--radius); padding: clamp(1.3rem, 4vw, 2rem); display: grid; gap: 1rem; border: 3px solid var(--charcoal); box-shadow: 8px 8px 0 var(--pink); }
+  .form { background: var(--white); border-radius: var(--radius); padding: clamp(1.3rem, 4vw, 2rem); display: grid; gap: 1rem; box-shadow: var(--shadow); }
   .msg { font-weight: 800; margin: 0; min-height: 1.4em; }
   .small { font-size: .95rem; color: var(--muted); margin: 0; }
   details { background: var(--white); border-radius: var(--radius-sm); margin-bottom: .7rem; box-shadow: var(--shadow); }

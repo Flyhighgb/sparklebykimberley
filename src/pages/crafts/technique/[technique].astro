@@ -1,0 +1,33 @@
+---
+import Hub from '../../../components/Hub.astro';
+import { TECHNIQUES } from '../../../content.config';
+import { capitalise, getTutorials, slugify, techniqueBlurb } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const tutorials = await getTutorials();
+  return TECHNIQUES.filter((x) => tutorials.some((t) => t.data.techniques.includes(x))).map((x) => ({
+    params: { technique: slugify(x) },
+    props: { technique: x },
+  }));
+}
+const { technique } = Astro.props as { technique: (typeof TECHNIQUES)[number] };
+const all = await getTutorials();
+const tutorials = all.filter((t) => t.data.techniques.includes(technique));
+const name = capitalise(technique);
+const blurb = techniqueBlurb[technique] ?? `Step-by-step ${technique} tutorials for beginners, with clear pictures for every step.`;
+const others = TECHNIQUES.filter((x) => x !== technique && all.some((t) => t.data.techniques.includes(x))).map((x) => ({
+  href: `/crafts/technique/${slugify(x)}`,
+  label: capitalise(x),
+}));
+---
+<Hub
+  title={`${name} tutorials`}
+  seoTitle={`${name} for beginners: step-by-step tutorials`}
+  description={blurb.slice(0, 160)}
+  eyebrow="Crafts by technique"
+  intro={blurb}
+  crumbs={[{ href: '/tutorials', label: 'Tutorials' }]}
+  tutorials={tutorials}
+  related={others}
+  tone="blue"
+/>
