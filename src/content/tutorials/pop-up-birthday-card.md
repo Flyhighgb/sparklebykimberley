@@ -1,6 +1,8 @@
 ---
 title: Pop-Up Birthday Card
 description: Make a birthday card with a cake that jumps right out when it's opened. Simple cuts, big wow factor.
+summary: "Cut two slits into folded card, push the tab through and stick a paper cake on it, then glue the insert into an outer card. It takes about 45 minutes and costs about £2 a card. Our free printable template shows exactly where to cut."
+ageGroups: [ages-8-11, teens-and-adults]
 audience: adults
 difficulty: Easy
 timeMinutes: 45
@@ -52,6 +54,13 @@ printable:
 tips:
   - Check that the outer card is a tiny bit bigger than the insert so nothing pokes out.
   - Swap the cake for presents, balloons or a number for milestone birthdays.
+faqs:
+  - q: "How does a pop-up card work?"
+    a: "Two parallel cuts across the fold make a tab. When you push the tab inside and open the card, the fold pulls it forward so anything stuck on the front stands up."
+  - q: "What card is best for pop-up cards?"
+    a: "Card around 200 to 250gsm is stiff enough to stand up but still easy to fold. Thinner paper works for the cake layers."
+  - q: "Can kids make a pop-up birthday card?"
+    a: "Children aged 8 and up can do most of it. A grown-up should do any craft knife cutting, or use sharp scissors instead."
 safety:
   - If little ones are helping, grown-ups should do all the craft knife cutting.
 shopProducts: [pastel-card-blanks-pack, printable-birthday-card-bundle]

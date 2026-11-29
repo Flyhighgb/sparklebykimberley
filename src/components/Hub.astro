@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import TutorialCard from './TutorialCard.astro';
+import { HUB_MIN_TO_INDEX, type Tutorial } from '../lib/content';
+
+interface Props {
+  title: string;
+  /** The <title> and Google headline, if different from the H1. */
+  seoTitle?: string;
+  description: string;
+  eyebrow?: string;
+  intro: string;
+  crumbs: { href: string; label: string }[];
+  tutorials: Tutorial[];
+  related?: { href: string; label: string }[];
+  tone?: 'yellow' | 'teal' | 'blue' | 'pink' | 'pine';
+}
+const { title, seoTitle, description, eyebrow, intro, crumbs, tutorials, related = [], tone = 'yellow' } = Astro.props;
+const site = 'https://sparklebykimberley.co.uk';
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: seoTitle ?? title,
+  description,
+  url: site + path,
+  isPartOf: { '@id': `${site}/#website` },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: tutorials.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site}/tutorials/${t.id}`, name: t.data.title })),
+  },
+};
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ href: '/', label: 'Home' }, ...crumbs, { href: path, label: title }].map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: site + (c.href === '/' ? '' : c.href),
+  })),
+};
+---
+<Base title={seoTitle ?? title} description={description} noindex={tutorials.length < HUB_MIN_TO_INDEX}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(itemList)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />
+  </Fragment>
+  <section class={`page-hero hub-hero hub-hero--${tone}`}>
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{crumbs.map((c) => <> / <a href={c.href}>{c.label}</a></>)}</nav>
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1>{title}</h1>
+      <p>{intro}</p>
+      <p class="count">{tutorials.length} tutorial{tutorials.length === 1 ? '' : 's'}</p>
+    </div>
+  </section>
+  <section class="section hub-list">
+    <div class="container">
+      {tutorials.length > 0 ? (
+        <div class="grid">{tutorials.map((t) => <TutorialCard tutorial={t} headingLevel="h2" />)}</div>
+      ) : (
+        <p class="notice">New makes for this page are on the way. In the meantime, <a href="/tutorials">browse all the tutorials</a>.</p>
+      )}
+      <slot />
+      {related.length > 0 && (
+        <nav class="related" aria-labelledby="related-title">
+          <h2 id="related-title">Explore more</h2>
+          <ul class="chips">{related.map((r) => <li><a class="chip" href={r.href}>{r.label}</a></li>)}</ul>
+        </nav>
+      )}
+    </div>
+  </section>
+</Base>
+<style>
+  .hub-hero { border-bottom: 1px solid var(--line); }
+  .hub-hero p { color: var(--ink); }
+  .hub-hero--yellow { background: var(--tint-yellow); }
+  .hub-hero--teal { background: var(--tint-teal); }
+  .hub-hero--blue { background: var(--tint-blue); }
+  .hub-hero--pink { background: var(--tint-pink); }
+  .hub-hero--pine { background: var(--pine); color: var(--white); }
+  .hub-hero--pine p, .hub-hero--pine .crumbs, .hub-hero--pine .crumbs a { color: #d6e5e0; }
+  .hub-hero--pine .eyebrow { color: var(--yellow); }
+  .count { font-weight: 800; font-size: .95rem !important; margin: 0; }
+  .hub-list { padding-top: clamp(2rem, 4vw, 3rem); }
+  .related { margin-top: 3rem; }
+  .related h2 { font-size: 1.5rem; }
+</style>

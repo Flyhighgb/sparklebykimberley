@@ -1,9 +1,10 @@
 ---
 import type { Tutorial } from '../lib/content';
 import { audienceLabel, timeLabel, timeBucket } from '../lib/content';
-interface Props { tutorial: Tutorial; filterable?: boolean }
-const { tutorial, filterable = false } = Astro.props;
+interface Props { tutorial: Tutorial; filterable?: boolean; headingLevel?: 'h2' | 'h3' }
+const { tutorial, filterable = false, headingLevel = 'h3' } = Astro.props;
 const d = tutorial.data;
+const H = headingLevel;
 const attrs = filterable
   ? {
       'data-audience': d.audience,
@@ -18,8 +19,12 @@ const attrs = filterable
 <article class="card tcard" {...attrs}>
   <img class="card__img" src={d.heroImage} alt={d.heroAlt} width="800" height="600" loading="lazy" decoding="async" />
   <div class="card__body">
-    <span class:list={['pill', `pill--${d.audience}`]}>{audienceLabel[d.audience]}</span>
-    <h3 class="card__title"><a href={`/tutorials/${tutorial.id}`}>{d.title}</a></h3>
-    <p class="card__meta">{d.difficulty} · {timeLabel(d.timeMinutes)} · {d.ageRange}</p>
+    <div class="card__pills">
+      <span class:list={['pill', `pill--${d.audience}`]}>{audienceLabel[d.audience]}</span>
+      <span class="pill">{timeLabel(d.timeMinutes)}</span>
+      {d.printable?.file && <span class="pill pill--pine">Free template</span>}
+    </div>
+    <H class="card__title"><a href={`/tutorials/${tutorial.id}`}>{d.title}</a></H>
+    <p class="card__meta">{d.difficulty} · {d.ageRange} · {d.cost}</p>
   </div>
 </article>

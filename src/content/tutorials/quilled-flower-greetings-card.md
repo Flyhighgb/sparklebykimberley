@@ -1,6 +1,8 @@
 ---
 title: Quilled Flower Greetings Card
 description: Roll, pinch and glue paper strips into a bunch of pretty quilled flowers for a handmade card that people keep for years.
+summary: "Roll thin paper strips into coils, pinch them into petals and glue them onto a card as a bunch of flowers. It takes about 75 minutes the first time and costs about £4 a card. A cocktail stick works if you don't have a quilling tool."
+ageGroups: [teens-and-adults]
 audience: adults
 difficulty: Medium
 timeMinutes: 75
@@ -56,6 +58,15 @@ tips:
   - Less glue is more. A dot on the end of a cocktail stick is plenty.
   - If a coil unrolls too far, just roll it again. Paper is very forgiving.
   - Keep finished petals in a muffin tin so they don't roll away.
+faqs:
+  - q: "What is paper quilling?"
+    a: "Quilling is rolling thin strips of paper into coils, then pinching and gluing them into shapes like petals, leaves and swirls."
+  - q: "What do I need to start quilling?"
+    a: "Quilling paper strips (3mm or 5mm wide), a slotted quilling tool or a cocktail stick, PVA glue with a fine nozzle and a card blank. Tweezers help but aren't essential."
+  - q: "Why do my quilling coils unroll?"
+    a: "That's normal. Let the coil relax to the size you want, then dab a tiny bit of glue on the end and hold it for a few seconds."
+  - q: "What glue is best for quilling?"
+    a: "PVA glue in a bottle with a fine nozzle. Use only a dot, as too much glue makes the paper soggy."
 safety: []
 shopProducts: [quilling-starter-kit, pastel-card-blanks-pack]
 ---

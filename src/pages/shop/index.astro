@@ -7,7 +7,7 @@ const categories = shopCategories(products);
 const delivery = sellsOnEtsy ? '' : ` Free UK delivery over £${settings.freeDeliveryThreshold}.`;
 ---
 <Base title="Shop" description={`Paper crafts, kits and printables from Sparkle by Kimberley.${delivery}`}>
-  <section class="page-hero confetti">
+  <section class="page-hero">
     <div class="container">
       <h1>The Sparkle Shop</h1>
       {sellsOnEtsy ? (

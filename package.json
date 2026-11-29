@@ -13,13 +13,15 @@
     "import:cj": "node scripts/import-cj.mjs",
     "import:etsy": "node scripts/import-etsy.mjs",
     "worker:dev": "cd worker && npx wrangler dev",
-    "worker:deploy": "cd worker && npx wrangler deploy"
+    "worker:deploy": "cd worker && npx wrangler deploy",
+    "postbuild": "node scripts/prune-sitemap.mjs"
   },
   "engines": {
     "node": ">=22.22.0"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource/nunito": "^5.3.0",
     "@fontsource/pacifico": "^5.3.0",
     "astro": "^7.4.0",

@@ -1,6 +1,8 @@
 ---
 title: Paper Chain Caterpillar
 description: Loop strips of paper into a wiggly, giggly caterpillar with googly eyes. A great way to practise colours, counting and patterns.
+summary: "Cut strips of coloured paper, loop them into a chain and add a happy face to make a wiggly caterpillar. It takes about 25 minutes and costs under £1. It's ideal for ages 4 to 8, with a grown-up cutting the pipe cleaner."
+ageGroups: [ages-4-7]
 audience: kids
 difficulty: Easy
 timeMinutes: 25
@@ -49,6 +51,13 @@ printable:
 tips:
   - Count the rings together as you go. How long can your caterpillar get?
   - Read The Very Hungry Caterpillar afterwards for a perfect story time.
+faqs:
+  - q: "What size should the paper strips be?"
+    a: "Strips about 2.5cm wide and 20cm long work well. Cut them from A4 paper along the long side and you'll get about eight from each sheet."
+  - q: "Can toddlers make a paper chain caterpillar?"
+    a: "Yes, with help. A grown-up can cut the strips and hold each loop while the toddler sticks it. Leave off the googly eyes for under-3s, as they're a choking hazard."
+  - q: "Is sticky tape or glue better for paper chains?"
+    a: "Sticky tape holds straight away, so it's easier for little hands. A glue stick is less fiddly to tear but needs a few seconds of holding."
 safety:
   - Googly eyes are small and can be a choking hazard, so keep them away from under-3s.
   - A grown-up should cut the pipe cleaner, as the wire ends can be sharp.

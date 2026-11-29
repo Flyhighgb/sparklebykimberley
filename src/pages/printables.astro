@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import { etsyShopUrl, extraPrintables, getTutorials, sellsOnEtsy } from '../lib/content';
+
+const tutorials = await getTutorials();
+const fromTutorials = tutorials
+  .filter((t) => t.data.printable?.file)
+  .map((t) => ({ file: t.data.printable!.file, title: t.data.printable!.label || `${t.data.title} template`, tutorial: t }));
+const seen = new Set(fromTutorials.map((p) => p.file));
+const extras = extraPrintables.filter((p) => !seen.has(p.file));
+const colours = ['yellow', 'teal', 'pink', 'blue'];
+---
+<Base title="Free printable craft templates and colouring pages" description="Free printable papercraft templates and colouring pages for kids and grown-ups. Download the PDF, print on A4 and start making.">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
+      <span class="eyebrow">Print, colour, cut and make</span>
+      <h1>Free printables</h1>
+      <p>Templates and colouring pages to print on A4 paper or card. They're free for home and classroom use, and download straight away with no email needed.</p>
+    </div>
+  </section>
+  <section class="container prints-wrap">
+    <h2>Templates that go with a tutorial</h2>
+    <ul class="prints">
+      {fromTutorials.map((p, i) => (
+        <li class={`print print--${colours[i % 4]}`}>
+          <img src={p.tutorial.data.heroImage} alt="" width="400" height="300" loading="lazy" />
+          <div>
+            <h3>{p.title}</h3>
+            <p><a href={`/tutorials/${p.tutorial.id}`}>See the tutorial: {p.tutorial.data.title}</a></p>
+            <a class="btn btn--small" href={p.file} download>Download PDF</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+    {extras.length > 0 && (
+      <>
+        <h2>Colouring pages and extras</h2>
+        <ul class="prints">
+          {extras.map((p, i) => (
+            <li class={`print print--${colours[(i + 2) % 4]}`}>
+              <div>
+                <h3>{p.title}</h3>
+                <a class="btn btn--small" href={p.file} download>Download PDF</a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+    {sellsOnEtsy && (
+      <p class="notice etsy">Looking for bigger activity packs? Kimberley's printable packs are in the <a href={etsyShopUrl} target="_blank" rel="noopener">Sparkle shop on Etsy</a>.</p>
+    )}
+  </section>
+</Base>
+<style>
+  .prints-wrap { padding-bottom: 2rem; }
+  .prints-wrap h2 { font-size: 1.7rem; margin-top: 1rem; }
+  .prints { list-style: none; padding: 0; margin: 0 0 2.5rem; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .print { border-radius: var(--radius); padding: 1.1rem; display: grid; grid-template-columns: 110px 1fr; gap: 1rem; align-items: center; }
+  .print:not(:has(img)) { grid-template-columns: 1fr; }
+  .print img { border-radius: 10px; aspect-ratio: 1; object-fit: cover; }
+  .print h3 { font-size: 1.15rem; margin-bottom: .3rem; }
+  .print p { font-size: .9rem; margin-bottom: .6rem; }
+  .print--yellow { background: var(--tint-yellow); }
+  .print--teal { background: var(--tint-teal); }
+  .print--pink { background: var(--tint-pink); }
+  .print--blue { background: var(--tint-blue); }
+</style>

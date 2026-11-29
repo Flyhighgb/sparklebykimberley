@@ -1,6 +1,8 @@
 ---
 title: Paper Plate Rainbow
 description: A cheerful rainbow made from a paper plate, scrunched tissue and fluffy cotton wool clouds. Perfect for little hands on a rainy day.
+summary: "Cut a paper plate in half, stick scrunched tissue paper in rainbow stripes and add cotton wool clouds. It takes about 30 minutes and costs under £2. It's a lovely first craft for ages 3 to 7, with a grown-up cutting the plate."
+ageGroups: [toddlers, ages-4-7]
 audience: kids
 difficulty: Easy
 timeMinutes: 30
@@ -50,6 +52,13 @@ printable:
 tips:
   - Can't remember the order? Sing "Richard Of York Gave Battle In Vain" together.
   - Punch a hole at the top and add a ribbon to hang it in the window.
+faqs:
+  - q: "What order are the colours of the rainbow?"
+    a: "Red, orange, yellow, green, blue, indigo and violet. \"Richard Of York Gave Battle In Vain\" is an easy way to remember them."
+  - q: "Can I make it without tissue paper?"
+    a: "Yes. Paint, crayons, torn magazine pages or coloured paper scraps all work. Painting is the least fiddly for very young children."
+  - q: "Is this craft safe for toddlers?"
+    a: "With supervision. A grown-up should cut the plate, and small tissue and cotton wool pieces should be watched, as they're a choking hazard for under-3s."
 safety:
   - A grown-up should cut the plate.
   - Supervise young children with small pieces of tissue and cotton wool, as they're a choking hazard.

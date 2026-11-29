@@ -198,9 +198,9 @@ const productSchema = {
   .crumbs { font-size: .95rem; margin-bottom: 1rem; }
   .layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: start; }
   @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
-  .main-img { border-radius: var(--radius); border: 3px solid var(--charcoal); aspect-ratio: 4/3; object-fit: cover; width: 100%; background: var(--white); }
+  .main-img { border-radius: var(--radius); box-shadow: var(--shadow); aspect-ratio: 4/3; object-fit: cover; width: 100%; background: var(--white); }
   .thumbs { list-style: none; padding: 0; display: flex; gap: .6rem; margin-top: .8rem; }
-  .thumbs button { padding: 0; border: 2px solid var(--charcoal); border-radius: var(--radius-sm); overflow: hidden; cursor: pointer; background: none; width: 90px; }
+  .thumbs button { padding: 0; border: 2px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; cursor: pointer; background: none; width: 90px; }
   .big { font-size: 1.8rem; }
   .summary { font-size: 1.15rem; }
   .buy { display: grid; gap: 1rem; background: var(--white); padding: 1.2rem; border-radius: var(--radius); box-shadow: var(--shadow); margin: 1rem 0; }

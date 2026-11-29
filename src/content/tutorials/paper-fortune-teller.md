@@ -1,6 +1,8 @@
 ---
 title: Paper Fortune Teller
 description: Fold the playground favourite, the paper fortune teller (or cootie catcher), and fill it with silly fortunes and kind messages.
+summary: "Fold a square of paper into a fortune teller, then colour it in and write eight fortunes under the flaps. It takes about 20 minutes, costs nothing and suits ages 6 and up. You can also print our free template."
+ageGroups: [ages-4-7, ages-8-11]
 audience: family
 difficulty: Easy
 timeMinutes: 20
@@ -44,6 +46,13 @@ printable:
 tips:
   - Make a "kindness" version full of compliments to cheer up a friend.
   - Use it for spelling practice or times tables, with the answers under the flaps.
+faqs:
+  - q: "How do you play with a paper fortune teller?"
+    a: "A friend picks a colour, and you spell it out while opening and closing the fortune teller. They pick a number to count out, then pick another number and you lift that flap to read their fortune."
+  - q: "What size paper do I need for a fortune teller?"
+    a: "Any square works. A square cut from A4 (21cm) is a good size for small hands. Our free printable template is already marked up and ready to fold."
+  - q: "What can I write inside a fortune teller?"
+    a: "Silly fortunes, kind compliments, dares, or quiz questions like spellings and times tables with the answers under the flaps."
 safety:
   - Paper edges can be sharp, so fold slowly.
 shopProducts: [origami-paper-rainbow-pack]

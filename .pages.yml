@@ -22,11 +22,16 @@ content:
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: description, label: "Short description (shown in Google, max 170 characters)", type: text, required: true }
+      - { name: summary, label: "In short: a 2 or 3 sentence answer (what it is, time, age, the tricky bit)", type: text }
       - name: audience
         label: Who is it for?
         type: select
         required: true
         options: { values: [adults, kids, family] }
+      - name: ageGroups
+        label: Age groups (for the "crafts by age" pages)
+        type: select
+        options: { multiple: true, values: [toddlers, ages-4-7, ages-8-11, teens-and-adults] }
       - name: difficulty
         label: Difficulty
         type: select
@@ -78,6 +83,13 @@ content:
           - { name: file, label: "PDF file (upload it, or e.g. /printables/my-template.pdf)", type: file }
           - { name: label, label: "Button text (e.g. Crown template, A4 PDF)", type: string }
       - { name: tips, label: Top tips, type: string, list: true }
+      - name: faqs
+        label: Questions people ask
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Question, type: string, required: true }
+          - { name: a, label: Answer, type: text, required: true }
       - { name: safety, label: Safety notes (important for kids' crafts), type: string, list: true }
       - { name: shopProducts, label: "Shop this project (product file names)", type: string, list: true }
       - { name: seasonal, label: Seasonal pick, type: boolean, default: false }

@@ -1,0 +1,20 @@
+---
+import Hub from '../../components/Hub.astro';
+import { TECHNIQUES } from '../../content.config';
+import { capitalise, getTutorials, slugify } from '../../lib/content';
+
+const all = await getTutorials();
+const tutorials = all.filter((t) => t.data.audience !== 'kids');
+const techniques = TECHNIQUES.filter((x) => tutorials.some((t) => t.data.techniques.includes(x)));
+---
+<Hub
+  title="Paper crafts for grown-ups"
+  seoTitle="Paper crafts for adults: card making, quilling and origami"
+  description="Calming paper crafts for adults and teens: handmade cards, quilling, origami and paper decorations, with step-by-step pictures."
+  eyebrow="Crafts for grown-ups"
+  intro="A little bit of calm, just for you. Handmade cards, quilling, origami and decorations, from quick makes to slow, mindful projects to do with a cup of tea."
+  crumbs={[]}
+  tutorials={tutorials}
+  related={[...techniques.map((x) => ({ href: `/crafts/technique/${slugify(x)}`, label: capitalise(x) })), { href: '/crafts/christmas', label: 'Christmas crafts' }]}
+  tone="pink"
+/>
